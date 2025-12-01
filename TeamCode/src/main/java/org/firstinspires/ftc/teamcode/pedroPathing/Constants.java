@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.pedroPathing;
 
+import com.pedropathing.control.FilteredPIDFCoefficients;
 import com.pedropathing.control.PIDFCoefficients;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.FollowerConstants;
@@ -18,7 +19,8 @@ public class Constants {
             .forwardZeroPowerAcceleration(-35.62513223157471)
             .lateralZeroPowerAcceleration(-44.91665550466838)
             .translationalPIDFCoefficients(new PIDFCoefficients(0.057, 0.00, 0.014, 0.024))
-            .headingPIDFCoefficients(new PIDFCoefficients(0.71, 0.0, 0.002, 0.025))
+            .headingPIDFCoefficients(new PIDFCoefficients(0.6, 0.0, 0.002, 0.025))
+            //.drivePIDFCoefficients(new FilteredPIDFCoefficients())
             ;
 
     public static MecanumConstants driveConstants = new MecanumConstants()
@@ -35,7 +37,6 @@ public class Constants {
             .yVelocity(39.94684955104993);
 
 
-    public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1, 1);
 
     public static ThreeWheelIMUConstants localizerConstants = new ThreeWheelIMUConstants()
             .forwardTicksToInches(.001989436789)
@@ -52,6 +53,15 @@ public class Constants {
             .strafeEncoderDirection(Encoder.REVERSE)
             .IMU_HardwareMapName("imu")
             .IMU_Orientation(new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.LEFT, RevHubOrientationOnRobot.UsbFacingDirection.UP));
+
+
+    public static PathConstraints pathConstraints = new PathConstraints(0.99,
+            100,
+            1.4,
+            1);
+
+
+
 
     public static Follower createFollower(HardwareMap hardwareMap) {
         return new FollowerBuilder(followerConstants, hardwareMap)
