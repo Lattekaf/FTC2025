@@ -20,7 +20,8 @@ public class Constants {
             .lateralZeroPowerAcceleration(-44.91665550466838)
             .translationalPIDFCoefficients(new PIDFCoefficients(0.057, 0.00, 0.014, 0.024))
             .headingPIDFCoefficients(new PIDFCoefficients(0.6, 0.0, 0.002, 0.025))
-            //.drivePIDFCoefficients(new FilteredPIDFCoefficients())
+            .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.025,0,0.00001,0.6,0.01))
+            .centripetalScaling(0.0005)
             ;
 
     public static MecanumConstants driveConstants = new MecanumConstants()
