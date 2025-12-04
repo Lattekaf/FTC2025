@@ -15,7 +15,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
-            .mass(5.2)
+            .mass(5.5)
             .forwardZeroPowerAcceleration(-35.62513223157471)
             .lateralZeroPowerAcceleration(-44.91665550466838)
             .translationalPIDFCoefficients(new PIDFCoefficients(0.057, 0.00, 0.014, 0.024))
@@ -40,9 +40,9 @@ public class Constants {
 
 
     public static ThreeWheelIMUConstants localizerConstants = new ThreeWheelIMUConstants()
-            .forwardTicksToInches(.001989436789)
-            .strafeTicksToInches(.001989436789)
-            .turnTicksToInches(.001989436789)
+            .forwardTicksToInches(0.00296830299772)
+            .strafeTicksToInches(0.00296830299772)
+            .turnTicksToInches(0.00296830299772)
             .leftPodY(4)
             .rightPodY(-4)
             .strafePodX(-3.5)
